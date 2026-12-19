@@ -1,0 +1,1163 @@
+
+/* ==========================================
+   FLASHIFY AI — BOTANICAL DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --sage: #789378;
+    --sage-light: #A3B69A;
+    --sage-deep: #526F53;
+    --forest: #36543A;
+
+    --green-surface: #78937825;
+    --green-strong: #78937840;
+    --green-border: #78937865;
+    --green-hover: #78937850;
+
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+   ========================================== */
+
+.block-container {
+    max-width: 1050px;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+}
+
+.stApp {
+    font-family: var(--sans);
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    font-family: var(--serif) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.5px;
+}
+
+.stApp h1 {
+    font-size: 2.2rem !important;
+}
+
+.stApp h2 {
+    font-size: 1.7rem !important;
+}
+
+.stApp h3 {
+    font-size: 1.3rem !important;
+}
+
+p {
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   HERO BANNER
+   ========================================== */
+
+.hero {
+    position: relative;
+
+    background: linear-gradient(
+        120deg,
+        #78937835,
+        #A3B69A45
+    );
+
+    border: 1px solid var(--green-border);
+    border-radius: 26px;
+
+    padding: 45px;
+    min-height: 320px;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 68%;
+}
+
+.hero-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+.hero h1 {
+    font-family: var(--serif) !important;
+    font-size: 48px !important;
+    line-height: 1.15;
+    font-weight: 400 !important;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 480px;
+    opacity: 0.85;
+}
+
+/* Decorative background circles */
+
+.hero::before {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    right: -70px;
+    top: -100px;
+
+    background: #78937820;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    bottom: -100px;
+    left: -80px;
+
+    background: #78937815;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+
+/* ==========================================
+   ANIMATED BOTANICAL LEAF
+   ========================================== */
+
+.hero-leaf {
+    position: absolute;
+
+    right: 25px;
+    bottom: -5px;
+
+    width: 235px;
+    height: auto;
+
+    opacity: 0.95;
+
+    transform-origin: 50% 95%;
+
+    animation: leafSway 6s ease-in-out infinite;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes leafSway {
+
+    0%, 100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+h2.section-heading {
+    font-family: var(--serif) !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+
+    background: linear-gradient(
+        90deg,
+        #78937845,
+        #78937812
+    );
+
+    border-left: 4px solid var(--sage-deep);
+    border-radius: 0 14px 14px 0;
+
+    padding: 16px 20px;
+    margin: 20px 0 10px;
+}
+
+.section-caption {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--green-border);
+
+    background-image: linear-gradient(
+        180deg,
+        #78937825,
+        #78937805
+    );
+}
+
+.sidebar-brand {
+    background: var(--green-strong);
+    border: 1px solid var(--green-border);
+
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin-bottom: 10px;
+}
+
+.sidebar-brand-name {
+    font-family: var(--serif);
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.sidebar-brand-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    opacity: 0.8;
+}
+
+.sidebar-tagline {
+    font-size: 12px;
+    margin-top: 10px;
+    opacity: 0.75;
+}
+
+.sidebar-heading {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+
+    background: var(--green-surface);
+    border-left: 3px solid var(--sage);
+
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+
+    margin: 12px 0;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 1rem 0 !important;
+}
+
+[data-testid="stSidebar"] label {
+    font-size: 13px !important;
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.stButton > button,
+.stDownloadButton > button {
+
+    background: var(--green-surface);
+
+    border: 1px solid var(--green-border);
+    border-radius: 12px;
+
+    min-height: 46px;
+    padding: 12px 20px;
+
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+
+    background: var(--green-hover);
+    border-color: var(--sage-deep);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 12px #526F5320;
+}
+
+
+/* Primary action buttons */
+
+.stButton > button[kind="primary"] {
+
+    background: linear-gradient(
+        110deg,
+        #526F53,
+        #36543A
+    );
+
+    color: #FFFFFF !important;
+
+    border: 1px solid #526F53;
+    border-radius: 14px;
+
+    min-height: 54px;
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    box-shadow: 0 5px 15px #36543A25;
+}
+
+.stButton > button[kind="primary"] p {
+    color: #FFFFFF !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+
+    background: linear-gradient(
+        110deg,
+        #435F45,
+        #29462D
+    );
+
+    box-shadow: 0 6px 18px #36543A35;
+}
+
+.stButton > button:disabled {
+    opacity: 0.45;
+    transform: none;
+    box-shadow: none;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   INPUT METHOD CARDS
+   ========================================== */
+
+[data-testid="stRadio"] [role="radiogroup"] {
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+[data-testid="stRadio"]
+[role="radiogroup"] > label {
+
+    background: var(--green-surface);
+
+    border: 1px solid var(--green-border);
+    border-radius: 12px;
+
+    padding: 14px 18px;
+
+    transition: all 0.2s ease;
+}
+
+[data-testid="stRadio"]
+[role="radiogroup"] > label:hover {
+
+    background: var(--green-hover);
+}
+
+[data-testid="stRadio"]
+label:has(input:checked) {
+
+    background: var(--green-strong);
+
+    border-color: var(--sage-deep);
+
+    box-shadow: inset 0 0 0 1px var(--sage);
+}
+
+
+/* ==========================================
+   TEXT AREA
+   ========================================== */
+
+[data-testid="stTextArea"] textarea {
+
+    background: #78937812;
+
+    border: 1px solid var(--green-border);
+    border-radius: 16px;
+
+    padding: 18px;
+
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+[data-testid="stTextArea"] textarea:focus {
+    border-color: var(--sage-deep);
+}
+
+
+/* ==========================================
+   IMAGE UPLOADER
+   ========================================== */
+
+[data-testid="stFileUploaderDropzone"] {
+
+    background: var(--green-surface);
+
+    border: 1px dashed var(--sage);
+    border-radius: 18px;
+
+    padding: 30px;
+}
+
+[data-testid="stImage"] img {
+    border-radius: 14px;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.empty-state {
+
+    background: linear-gradient(
+        135deg,
+        #78937830,
+        #A3B69A25
+    );
+
+    border: 1px solid var(--green-border);
+    border-radius: 22px;
+
+    text-align: center;
+
+    padding: 35px 25px;
+    margin: 20px 0;
+}
+
+.empty-symbol {
+
+    color: var(--sage);
+
+    font-family: var(--serif);
+    font-size: 46px;
+
+    margin-bottom: 12px;
+
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.empty-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.empty-description {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   REVISION STATISTICS
+   ========================================== */
+
+[data-testid="stMetric"] {
+
+    background: var(--green-surface);
+
+    border: 1px solid var(--green-border);
+    border-radius: 18px;
+
+    padding: 20px;
+}
+
+[data-testid="stMetricValue"] {
+
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
+}
+
+
+/* ==========================================
+   FLASHCARDS
+   ========================================== */
+
+.flashcard {
+
+    background: linear-gradient(
+        135deg,
+        #78937830,
+        #A3B69A20
+    );
+
+    border: 1px solid var(--green-border);
+    border-radius: 24px;
+
+    min-height: 270px;
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    animation: cardAppear 0.4s ease;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flashcard-label {
+
+    background: var(--green-strong);
+
+    border: 1px solid var(--green-border);
+    border-radius: 30px;
+
+    padding: 7px 16px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.flashcard-text {
+
+    font-family: var(--serif);
+    font-size: 26px;
+
+    line-height: 1.6;
+    margin-top: 25px;
+
+    white-space: pre-wrap;
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.custom-footer {
+
+    background: var(--green-surface);
+
+    border: 1px solid var(--green-border);
+    border-radius: 22px;
+
+    text-align: center;
+
+    padding: 30px 20px;
+    margin-top: 35px;
+
+    font-size: 12px;
+}
+
+.custom-footer strong {
+
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.custom-footer p {
+    margin: 8px 0;
+    opacity: 0.8;
+}
+
+hr {
+    border-color: var(--green-border) !important;
+}
+
+::selection {
+    background: #78937850;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .block-container {
+        padding-top: 1.5rem;
+    }
+
+    .hero {
+        padding: 25px;
+        min-height: 280px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 34px !important;
+    }
+
+    .hero-leaf {
+        width: 120px;
+        right: -10px;
+        opacity: 0.2;
+    }
+
+    h2.section-heading {
+        font-size: 22px !important;
+    }
+
+    .flashcard {
+        padding: 24px;
+        min-height: 220px;
+    }
+
+    .flashcard-text {
+        font-size: 21px;
+    }
+
+    [data-testid="stRadio"]
+    [role="radiogroup"] {
+        gap: 6px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-leaf,
+    .empty-symbol,
+    .flashcard {
+        animation: none;
+    }
+
+    button {
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   BOTANICAL THEME — GREEN ENHANCEMENTS
+   ========================================== */
+
+/* Rich green hero banner */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #304D36 0%,
+        #496B48 55%,
+        #658660 100%
+    ) !important;
+
+    color: #F7F4EF !important;
+
+    border: 1px solid #789378;
+    border-radius: 26px !important;
+
+    min-height: 340px;
+    padding: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    color: #F7F4EF !important;
+    font-size: 48px !important;
+}
+
+.hero p {
+    color: #E1EAD9 !important;
+    opacity: 1;
+}
+
+.hero-label {
+    color: #C6D9B9 !important;
+}
+
+.hero-content {
+    width: 65%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero::before {
+    background: #FFFFFF08;
+}
+
+.hero::after {
+    background: #FFFFFF06;
+}
+
+
+/* ==========================================
+   PURE CSS BOTANICAL PLANT
+   ========================================== */
+
+.botanical-plant {
+    position: absolute;
+    right: 45px;
+    bottom: 15px;
+
+    width: 240px;
+    height: 300px;
+
+    transform-origin: 50% 100%;
+    animation: botanicalSway 6s ease-in-out infinite;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Main stem */
+
+.plant-stem {
+    position: absolute;
+    bottom: 0;
+    left: 118px;
+
+    width: 4px;
+    height: 270px;
+
+    background: #B3C9A5;
+    border-radius: 10px;
+
+    transform: rotate(7deg);
+    transform-origin: bottom;
+}
+
+/* Shared leaf design */
+
+.plant-leaf {
+    position: absolute;
+
+    width: 95px;
+    height: 48px;
+
+    border-radius: 0 85% 0 85%;
+
+    background: linear-gradient(
+        135deg,
+        #B7CFA8,
+        #789B70
+    );
+
+    box-shadow: inset 0 0 12px #FFFFFF10;
+}
+
+/* Leaf veins */
+
+.plant-leaf::after {
+    content: "";
+
+    position: absolute;
+    left: 10%;
+    top: 50%;
+
+    width: 80%;
+    height: 1px;
+
+    background: #E1EAD970;
+
+    transform: rotate(12deg);
+}
+
+/* Individual leaves */
+
+.leaf-1 {
+    bottom: 35px;
+    left: 25px;
+    transform: rotate(20deg);
+    background: #9BB88D;
+}
+
+.leaf-2 {
+    bottom: 65px;
+    left: 120px;
+    transform: rotate(-65deg);
+    background: #B7CFA8;
+}
+
+.leaf-3 {
+    bottom: 110px;
+    left: 30px;
+    transform: rotate(25deg);
+    background: #A3BE96;
+}
+
+.leaf-4 {
+    bottom: 145px;
+    left: 130px;
+    transform: rotate(-65deg);
+    background: #86A77B;
+}
+
+.leaf-5 {
+    bottom: 190px;
+    left: 40px;
+    transform: rotate(35deg);
+    background: #C2D6B4;
+}
+
+.leaf-6 {
+    bottom: 220px;
+    left: 135px;
+    transform: rotate(-70deg);
+    background: #A3BE96;
+}
+
+.leaf-7 {
+    bottom: 255px;
+    left: 110px;
+
+    width: 75px;
+    height: 38px;
+
+    transform: rotate(-100deg);
+    background: #C9DDBA;
+}
+
+/* Gentle plant animation */
+
+@keyframes botanicalSway {
+    0%, 100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+
+/* ==========================================
+   GREEN SECTION HEADINGS
+   ========================================== */
+
+h2.section-heading {
+    background: linear-gradient(
+        100deg,
+        #496B48,
+        #658660
+    ) !important;
+
+    color: #F7F4EF !important;
+
+    border-left: 5px solid #A3B69A;
+    border-radius: 0 14px 14px 0;
+
+    padding: 16px 22px;
+
+    font-family: Georgia, serif !important;
+    font-size: 27px !important;
+}
+
+
+/* ==========================================
+   SIDEBAR BRANDING
+   ========================================== */
+
+.sidebar-brand {
+    background: linear-gradient(
+        135deg,
+        #304D36,
+        #526F53
+    ) !important;
+
+    color: #F7F4EF !important;
+
+    border: 1px solid #789378;
+    border-radius: 18px;
+
+    padding: 24px 18px;
+}
+
+.sidebar-brand-name {
+    color: #F7F4EF !important;
+}
+
+.sidebar-brand-label {
+    color: #C6D9B9 !important;
+}
+
+.sidebar-tagline {
+    color: #E1EAD9 !important;
+}
+
+.sidebar-heading {
+    background: #78937835;
+    border-left: 3px solid #526F53;
+    border-radius: 0 10px 10px 0;
+    padding: 12px;
+}
+
+
+/* ==========================================
+   INPUT METHOD BUTTONS
+   ========================================== */
+
+[data-testid="stRadio"] div[role="radiogroup"] {
+    display: flex;
+    gap: 12px !important;
+    flex-wrap: wrap;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"],
+[data-testid="stRadio"] div[role="radiogroup"] label {
+    background: #78937820 !important;
+
+    border: 1px solid #78937860 !important;
+    border-radius: 12px !important;
+
+    padding: 12px 18px !important;
+    margin: 0 !important;
+
+    min-height: 44px;
+
+    transition: all 0.2s ease;
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    background: #526F53 !important;
+    border-color: #526F53 !important;
+
+    color: #FFFFFF !important;
+}
+
+[data-testid="stRadio"] label:has(input:checked) p {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stRadio"] label:hover {
+    border-color: #526F53 !important;
+}
+
+
+/* ==========================================
+   PRIMARY BUTTONS
+   ========================================== */
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(
+        110deg,
+        #36543A,
+        #658660
+    ) !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid #526F53 !important;
+    border-radius: 14px !important;
+
+    min-height: 55px;
+
+    box-shadow: 0 5px 15px #36543A30;
+}
+
+.stButton > button[kind="primary"] p {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: #304D36 !important;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.empty-state {
+    background: linear-gradient(
+        135deg,
+        #78937835,
+        #A3B69A40
+    ) !important;
+
+    border: 1px solid #78937880;
+    border-radius: 22px;
+
+    padding: 35px 25px;
+}
+
+.empty-symbol {
+    color: #789378;
+    font-size: 48px;
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.custom-footer {
+    background: #304D36 !important;
+    color: #F7F4EF !important;
+
+    border: 1px solid #526F53;
+    border-radius: 22px;
+}
+
+.custom-footer strong {
+    color: #F7F4EF !important;
+}
+
+.custom-footer p {
+    color: #D5E2CE !important;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 25px;
+        min-height: 300px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 34px !important;
+    }
+
+    .botanical-plant {
+        right: -65px;
+        bottom: -60px;
+        opacity: 0.15;
+    }
+
+    h2.section-heading {
+        font-size: 22px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botanical-plant {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   INTELLIGENT GENERATION PANEL
+   ========================================== */
+
+.generation-info {
+    background: linear-gradient(
+        135deg,
+        #78937830,
+        #A3B69A20
+    );
+
+    border: 1px solid #78937870;
+    border-left: 3px solid #789378;
+    border-radius: 12px;
+
+    padding: 16px;
+    margin: 10px 0 18px;
+}
+
+.generation-info-title {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.generation-info p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.generation-info span {
+    display: inline-block;
+    background: #78937830;
+    border: 1px solid #78937850;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
